@@ -20,6 +20,7 @@
 | `sbin/` | ukey 运维工具:复位 ukey、执行测试程序、GPG 签名核对、素数复现 |
 | `script/` | `opcode.cjs`(`Interface/script.h` → `Web/Script/lib/opcode.ts`)、`commitHash.cjs`(世界事件用 `jsCommitHash.js`) |
 | `stack-check/` | 设备栈预算检查(`make stack-check` / `make rockey-stack-check`,默认预算 2032B) |
+| `e0/` | E0(CCID) 的枚举代理(`WinSCard` 名字改写)+ `Type1..4` 原子签名工具(2026-11-28, 见 `ai-doc/e0-atomic-signatures-2026-11-28.md`) |
 
 ## 历史路径对照
 

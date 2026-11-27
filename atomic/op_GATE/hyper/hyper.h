@@ -18,11 +18,36 @@ typedef struct {
 } op_GATE_export_t;
 
 /**
+ *! 我们遗失的E0奇迹般的找到了，按照约定，它的 Type1/Type2/Type3/Type4 对约定数据的签名将产生下列的原子
+ */
+
+/**
+ *! E0.Type2 `妈妈我害怕` ...
+ *!
  *! 我们需要一个确定的调用门用于检查基本的程序配置, 这应该是ATOMIC程序的第一个Hyper调用 ...
  */
-#ifndef rLANG_START_ATOMIC_HYPER_GATE
 #define rLANG_START_ATOMIC_HYPER_GATE (-512)
-#endif /* rLANG_START_ATOMIC_HYPER_GATE */
+
+/**
+ *! E0.Type1 `爸爸对不起` ...
+ *!
+ *! 我们的脚本需要接收一些 SIGNAL，我们使用这个调用门从调用中退出 ...
+ */
+#define rLANG_IRET_ATOMIC_HYPER_GATE (-511)
+
+/**
+ *! E0.Type3 `佩佩你已经长大了, 需要努力了`
+ *!
+ *! 我们的脚本需要接收一定的命令行参数，我们使用这个调用门获取 argc/argv[] ...
+ */
+#define rLANG_ARGV_ATOMIC_HYPER_GATE (-510)
+
+/**
+ *! E0.Type4 `沅沅,想我没有`
+ *!
+ *! 我们的脚本本轮已经执行完毕，等待下一个事件发生时使用这个调用门 ...
+ */
+#define rLANG_WFIX_ATOMIC_HYPER_GATE (-509)
 
 /**
  *! A0 = value, A1 = kExitMagic, A2 = A0 + A1, A3 = kWorldMagic

@@ -1,0 +1,56 @@
+{
+  "device": {
+    "hid": "00000000-f66a164b4c024842",
+    "uid": "0x000000e0",
+    "pid": "0xa6403823",
+    "type": "0xff",
+    "ver": "0x00000222",
+    "protocol": "CCID"
+  },
+  "program": "mkey/E0-00000000-f66a164b4c024842/signed-script/SignedCode-E0-SESSION-KEY-SIGNATURE.dongle.program",
+  "programSha256": "e449447797600a20c936e68629ff43914559aae3686e681e0576a0d83e139e56",
+  "signedCodeSha256": "01be36c2dc8e7c04e604e52d0427beaa57e65fdeaf663e8b0615805cd5b52886",
+  "rule": "INPUT = SHA512(utf8(text)) 恰 64B; 设备内 ExDigestSHA512(INPUT) 后 Ed25519.Sign(TypeN 会话私钥); 验签用 E0 README 的 TypeN SESSION_Pubkey",
+  "how": "tools/rockey/LIMIT/e0/e0-sign.cjs --hid 00000000-f66a164b4c024842 (经 WinSCard 名字代理枚举, 不需要 PIN)",
+  "items": [
+    {
+      "type": "Type1",
+      "text": "爸爸对不起",
+      "input": "c884e4173bc56e7e60815e14ddad806f9453098522926b5f57d58a71fe2e01cdc6c77b366809edf14b3cc7591ec18cca66e608a85c2d885f691fc973027c5900",
+      "gate": "rLANG_IRET_ATOMIC_HYPER_GATE",
+      "gate_id": -511,
+      "signature": "c3bf047e2ee5feb307353cf01badc5d1e368eb772e2986e6f8e08b16567a8fcfcf0103de8a61312b714140c952bc64d5856e69a03aaaa786aed9dabdf1ac8a00",
+      "verify": true
+    },
+    {
+      "type": "Type2",
+      "text": "妈妈我害怕",
+      "input": "fcce64571cd8b249e156ce23d4f0eb85d472526c5503320adb1cdf40efff337bba4f9e9f245a88b8a4fc635074b9f7f9dba90fdfe81eb95915afa4f32ce135af",
+      "gate": "rLANG_START_ATOMIC_HYPER_GATE",
+      "gate_id": -512,
+      "signature": "d5783f834a9fd47a2bd84b084a83b1c2cd82d9ca18900fe49dd1d11f5b22b9db533939d1d6b89be1f9983c4c9899ca093606d09e439069e01ee45ce4e62b020e",
+      "verify": true
+    },
+    {
+      "type": "Type3",
+      "text": "佩佩你已经长大了, 需要努力了",
+      "input": "a1377724e3d20fcfa72a91df9b3ee8182d112ce26d86a77c7f9422152bee074752ee4d338a6d3ac260570ab045d644132be64288b16ffbb018f6fa0a6c95308d",
+      "gate": "rLANG_ARGV_ATOMIC_HYPER_GATE",
+      "gate_id": -510,
+      "signature": "1129296728a25ad2d0b5d6ffbeafed0a58177d3f38601f8f1a071dba8d23b2aa7191cbdbda775ee74e6d266f1223f163b0203b59802d504454f556cd62880d01",
+      "verify": true
+    },
+    {
+      "type": "Type4",
+      "text": "沅沅,想我没有",
+      "input": "73246ee222b44951fab4ba8a6f53a2c3a0cf8acf415971de02091a7db15e94f5d343f4dd507e8cf352043809c099ea4dcff23792f64907a5d2fdb5876256678d",
+      "gate": "rLANG_WFIX_ATOMIC_HYPER_GATE",
+      "gate_id": -509,
+      "signature": "c875bfacd500ecfbe55f42696822beb4c987bffdfd945534abc49d4e94782c268efea864101534be82c0d2427a960628ed0550617f4e25c8140e439749110b0f",
+      "verify": true
+    }
+  ],
+  "ok": true,
+  "at": "2026-11-28T00:04:14+08:00",
+  "note": "Ed25519 确定性 ⇒ 两次运行逐字节相同; 签名只覆盖 SHA512(INPUT), 不含 gate/type 本身"
+}
