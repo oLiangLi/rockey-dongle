@@ -1,11 +1,12 @@
-﻿# e0 —— E0(CCID) 的枚举代理 + SESSION_KEY_SIGNATURE 工具
+# e0 —— E0(CCID) 的枚举代理 + SESSION_KEY_SIGNATURE 工具
 
-本目录只服务 **E0 这一把生产 ukey**（协议为 **CCID**），两件东西：
+本目录服务 **E0（CCID）** 与"CCID 模式下的 ROCKEY-ARM"，三件东西：
 
 | 文件 | 作用 |
 | --- | --- |
 | `winscard-proxy.c` | 进程内 `WinSCard.dll` 代理：把 CCID 读卡器名改写成 SDK 认识的 `FT ROCKEY ARM <n>`，其余全部转发 |
 | `e0-sign.cjs` | 用 E0 的预签程序 `SignedCode-E0-SESSION-KEY-SIGNATURE.dongle.program` 的 `signedCode` 构 **LIMIT 帧**，设 `hash`/`type` 执行，并逐条验签 |
+| `switch-protocol.cc` | 用 SDK 的 `Dongle_SwitchProtocol` 在 **HID ↔ CCID** 之间切换（出厂缺省开发商 PIN；非缺省则拒绝，不重试） |
 | `build.ps1` | 用 mingw-w64 编 `WinSCard.dll`，并把 `dongle_entry.exe` / `__Testing__rsamrprobe__.exe` 摆到 `.bin/e0shim/` |
 
 ## 为什么需要代理（真因，2026-11-28 反汇编定位）
@@ -59,6 +60,28 @@ INPUT  = SHA512(utf8(text))             # 必须恰 64 字节（程序 data 段 
 输出   = Ed25519.Sign(该 Type 的会话私钥, SHA512(INPUT))
 验签   = Ed25519.Verify(E0 README 里对应 Type 的 SESSION_Pubkey, SHA512(INPUT), sig)
 ```
+
+## 切回 HID（`switch-protocol.cc`）
+
+CCID 模式在 Windows 上可用（靠上面的代理），但如果想回到 HID（无需代理），用：
+
+```powershell
+# 构建（MSVC；advapi32.lib / legacy_stdio_definitions.lib 是 SDK 静态库的必需依赖）
+#   call vcvars64.bat
+#   cl /nologo /EHsc /std:c++17 /I third_party\RockeyARM\amd64-windows\include ^
+#      tools\rockey\LIMIT\e0\switch-protocol.cc /link ^
+#      /LIBPATH:third_party\RockeyARM\amd64-windows\lib Dongle_s.lib advapi32.lib legacy_stdio_definitions.lib ^
+#      /OUT:.bin\e0shim\switch-protocol.exe
+
+.bin\e0shim\switch-protocol.exe 0 0     # index=0, target=0(HID) / 1(CCID, 可切回)
+```
+
+- 必须与 `WinSCard.dll` 同目录（否则 CCID 模式枚举不到）；
+- 先 `Dongle_VerifyPIN(FLAG_ADMINPIN, CONST_ADMINPIN)`，**PIN 不是出厂缺省就直接退出**（不重试，避免锁 PIN）；
+- 成功后设备自动重启、旧句柄失效（`Close` 返回 `0xF0000002` 属正常）。
+
+实测（2026-11-28，`pid=1D9343F2 uid=C8C04E1F devType=1`）：`VerifyPIN rc=0` → `SwitchProtocol(HID) rc=0`
+→ PnP 变 `VID_096E&PID_0209`，**不带代理**的 `__Testing__rsamrprobe__.exe -info` 也返回 1 台。
 
 ## 实测结果（2026-11-28）
 
